@@ -1,0 +1,333 @@
+@import '@fontsource/alata/400.css';
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';
+@import '@fontsource/red-hat-mono/500.css';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------
+   Synq theme — values captured from the Synq — Studio Desktop file
+   --------------------------------------------------------------- */
+@theme inline {
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Alata', 'Instrument Sans', system-ui, sans-serif;
+  --font-heading: 'Alata', 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* surfaces */
+  --color-canvas: #100d16;
+  --color-shell: #15121b;
+  --color-bar: #1d1a24;
+  --color-surface: #1b1722;
+  --color-surface-2: #221e28;
+  --color-surface-3: #2c2833;
+  --color-surface-4: #29222f;
+  --color-surface-5: #292230;
+  --color-stage: #120f18;
+
+  /* lines */
+  --color-line: #393140;
+  --color-line-soft: #2a2531;
+  --color-line-strong: #4a4455;
+
+  /* violet accent */
+  --color-violet: #8b3df5;
+  --color-violet-deep: #7c3aed;
+  --color-violet-soft: #382446;
+  --color-violet-soft2: #392449;
+  --color-violet-100: #ede0ff;
+  --color-violet-200: #d2bbff;
+  --color-violet-300: #ac78f5;
+  /* aliases used by the Synq surfaces */
+  --color-accent-100: #ede0ff;
+  --color-accent-200: #d2bbff;
+  --color-accent-300: #ac78f5;
+  --color-accent-deep: #7c3aed;
+  --color-accent-soft: #382446;
+
+  /* text */
+  --color-ink: #e8dfee;
+  --color-ink-strong: #f4eff9;
+  --color-ink-muted: #ccc3d8;
+  --color-ink-dim: #a99eb6;
+  --color-ink-faint: #b9b0c6;
+
+  /* status */
+  --color-green: #22c55e;
+  --color-green-text: #95dab6;
+  --color-green-soft: #a8d8c0;
+  --color-amber: #f59e0b;
+  --color-danger: #93000a;
+  --color-danger-text: #ffdad6;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+}
+
+:root,
+.dark {
+  --background: #15121b;
+  --foreground: #e8dfee;
+  --card: #1b1722;
+  --card-foreground: #f2eaf8;
+  --popover: #1b1722;
+  --popover-foreground: #e8dfee;
+  --primary: #8b3df5;
+  --primary-foreground: #ffffff;
+  --secondary: #221e28;
+  --secondary-foreground: #e8dfee;
+  --muted: #221e28;
+  --muted-foreground: #a99eb6;
+  --accent: #2c2833;
+  --accent-foreground: #f4eff9;
+  --destructive: #93000a;
+  --destructive-foreground: #ffdad6;
+  --border: #393140;
+  --input: #4a4455;
+  --ring: #8b3df5;
+  --radius: 10px;
+
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-shell text-ink;
+    margin: 0;
+    min-height: 100svh;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::selection {
+    background: #8b3df5;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline-color: #8b3df5;
+  }
+}
+
+@utility scrollbar-slim {
+  scrollbar-width: thin;
+  scrollbar-color: #4a4455 transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #4a4455;
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@keyframes synq-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
+  }
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes synq-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes synq-meter {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.live-dot {
+  animation: synq-live-pulse 2.2s ease-in-out infinite;
+}
+
+.fade-up {
+  animation: synq-fade-up 0.28s ease-out both;
+}
+
+/* ---- landing + splash motion ---- */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes synq-wave-draw {
+  from {
+    stroke-dashoffset: 260;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes synq-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes synq-cursor-a {
+  0%,
+  100% {
+    transform: translate(10px, 12px);
+  }
+  35% {
+    transform: translate(92px, 52px);
+  }
+  62% {
+    transform: translate(148px, 28px);
+  }
+  82% {
+    transform: translate(58px, 94px);
+  }
+}
+
+@keyframes synq-chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes synq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes synq-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(139, 61, 245, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(139, 61, 245, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(139, 61, 245, 0);
+  }
+}
+
+.marquee-track {
+  animation: synq-marquee 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.remote-cursor {
+  animation: synq-cursor-a 7.5s var(--ease-out-soft) infinite;
+}
+
+.splash-wave path {
+  stroke-dasharray: 260;
+  animation: synq-wave-draw 1.5s var(--ease-out-soft) forwards;
+}
+
+.hero-stage-cursor {
+  animation: synq-cursor-a 9s var(--ease-out-soft) infinite;
+}
+
+@utility reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@utility reveal-shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .remote-cursor,
+  .hero-stage-cursor,
+  .live-dot,
+  .splash-wave path {
+    animation: none;
+  }
+}
