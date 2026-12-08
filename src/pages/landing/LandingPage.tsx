@@ -46,6 +46,13 @@ export function LandingPage({ navigate }: { navigate: (route: Route) => void }) 
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => navigate('auth')}
+              className="h-9 rounded-lg px-3 text-[13px] font-medium text-ink-muted transition-colors hover:bg-surface-2 hover:text-ink"
+            >
+              Sign in
+            </button>
             <Button
               type="button"
               onClick={() => navigate('dashboard')}

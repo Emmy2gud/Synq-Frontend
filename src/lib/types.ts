@@ -1,5 +1,6 @@
 export type Route =
   | 'landing'
+  | 'auth'
   | 'dashboard'
   | 'recent'
   | 'create'

@@ -6,6 +6,7 @@ import { AppShell } from '@/components/shell/AppShell'
 import { SplashScreen } from '@/components/shell/SplashScreen'
 import { useApp } from '@/state/AppProvider'
 
+import { AuthPage } from '@/pages/AuthPage'
 import { CreateRoomPage } from '@/pages/CreateRoomPage'
 import { DashboardPage } from '@/pages/dashboard/DashboardPage'
 import { JoinRoomPage } from '@/pages/JoinRoomPage'
@@ -28,7 +29,7 @@ import {
 import type { Route as AppRoute } from '@/lib/types'
 
 const SHELL_TITLES: Record<
-  Exclude<AppRoute, 'landing' | 'studio' | 'ended'>,
+  Exclude<AppRoute, 'landing' | 'auth' | 'studio' | 'ended'>,
   string
 > = {
   dashboard: 'Dashboard',
@@ -77,6 +78,11 @@ function AppContent() {
           <Route
             path="/landing"
             element={<LandingPage navigate={navigateTo} />}
+          />
+
+          <Route
+            path="/auth"
+            element={<AuthPage navigate={navigateTo} />}
           />
 
           <Route
